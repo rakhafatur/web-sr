@@ -102,3 +102,47 @@
   color: #fff;
   background: rgba(255, 255, 255, 0.16);
 }
+
+/* ---------- Logo bermusim (TandaSR) ---------- */
+/* Bentuk logo yang sama (PNG transparan sebagai mask), diisi gradien musim.
+   Ukuran 150% sama dengan <img> aslinya (ruang kosong di tepi gambar). */
+.tanda-sr-warna {
+  flex: none;
+  width: 150%;
+  height: 150%;
+  /* Gradien hanya selebar coretan logo (±45% gambar), supaya ketiga warna
+     musim tampil — bukan cuma warna tengahnya. */
+  background: var(--grad-brand) center / 46% 44% no-repeat;
+  -webkit-mask: var(--logo-sr) center / contain no-repeat;
+  mask: var(--logo-sr) center / contain no-repeat;
+}
+
+/* Di atas lingkaran putih (tirai): gradien pekat supaya tetap terbaca. */
+.tanda-sr--terang .tanda-sr-warna {
+  background: var(--grad-hero-brand) center / 46% 44% no-repeat;
+}
+
+/* ---------- Topi di logo ---------- */
+.topi-musim {
+  position: absolute;
+  z-index: 2;
+  top: -34%;
+  left: -14%;
+  width: 62%;
+  height: 62%;
+  transform: rotate(-24deg);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+}
+
+.topi-badan {
+  fill: var(--topi-badan);
+}
+
+.topi-bayang {
+  fill: var(--topi-bayang);
+}
+
+.topi-hias {
+  fill: var(--topi-hias);
+}

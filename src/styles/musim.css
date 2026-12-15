@@ -7,7 +7,14 @@
    - --hero-brand-* : bidang berteks putih (≥ 6:1 terhadap putih), sama di
                       kedua tema
    Blok terang memakai [data-theme='light'] tambahan supaya spesifisitasnya
-   mengalahkan blok terang di variable.css.
+   mengalahkan blok terang di variable.css — JANGAN mengandalkan urutan
+   file (berkas ini dimuat lewat App, sebelum variable.css). Setiap token
+   yang ditimpa blok terang variable.css harus diulang di blok terang sini.
+
+   Aksen KERJA (menu aktif, tombol, link, ikon — keluarga --color-green /
+   --color-accent / --color-primary) sengaja BUKAN merah: merah di app ini
+   berarti pengeluaran/bahaya. Natal = hijau pinus, Tahun Baru = ungu malam;
+   merah & emas hanya untuk hiasan (--brand-*, hero).
    ========================================================= */
 
 /* ---------- Natal: merah · emas · hijau ---------- */
@@ -24,6 +31,22 @@
   --musim-salju: rgba(255, 255, 255, 0.85);
   /* Di atas hero (selalu pekat) — sama di kedua tema. */
   --musim-salju-hero: rgba(255, 255, 255, 0.7);
+
+  /* Aksen kerja: hijau pinus. */
+  --color-green: #4ade80;
+  --color-green-light: #163322;
+  --color-green-lighter: #0f2418;
+  --color-accent: #166534;
+  --color-primary-rgb: 22, 101, 52;
+  --color-primary-hover: #14532d;
+  --color-primary-hover-rgb: 20, 83, 45;
+  --color-hero-from: #b91c1c;
+  --color-hero-to: #14532d;
+
+  /* Topi Santa di logo (TopiMusim) — sama di kedua tema. */
+  --topi-badan: #dc2626;
+  --topi-bayang: #991b1b;
+  --topi-hias: #ffffff;
 }
 
 :root[data-musim='natal'][data-theme='light'] {
@@ -34,6 +57,16 @@
   --brand-2-rgb: 146, 64, 14;
   --brand-3-rgb: 22, 101, 52;
   --musim-salju: rgba(148, 163, 184, 0.75);
+
+  --color-green: #166534;
+  --color-green-light: #c9ead6;
+  --color-green-lighter: #eaf7ef;
+  --color-accent: #166534;
+  --color-primary-rgb: 22, 101, 52;
+  --color-primary-hover: #14532d;
+  --color-primary-hover-rgb: 20, 83, 45;
+  --color-hero-from: #b91c1c;
+  --color-hero-to: #14532d;
 }
 
 /* ---------- Tahun Baru: navy · ungu · emas ---------- */
@@ -49,6 +82,22 @@
   --hero-brand-3: #92400e;
   --musim-salju: rgba(253, 230, 138, 0.85);
   --musim-salju-hero: rgba(253, 230, 138, 0.75);
+
+  /* Aksen kerja: ungu malam. */
+  --color-green: #a78bfa;
+  --color-green-light: #2a2145;
+  --color-green-lighter: #1c1730;
+  --color-accent: #5b21b6;
+  --color-primary-rgb: 91, 33, 182;
+  --color-primary-hover: #4c1d95;
+  --color-primary-hover-rgb: 76, 29, 149;
+  --color-hero-from: #5b21b6;
+  --color-hero-to: #1e1b4b;
+
+  /* Topi pesta di logo (TopiMusim) — sama di kedua tema. */
+  --topi-badan: #7c3aed;
+  --topi-bayang: #5b21b6;
+  --topi-hias: #fbbf24;
 }
 
 :root[data-musim='tahunbaru'][data-theme='light'] {
@@ -59,4 +108,14 @@
   --brand-2-rgb: 109, 40, 217;
   --brand-3-rgb: 29, 78, 216;
   --musim-salju: rgba(180, 140, 40, 0.6);
+
+  --color-green: #6d28d9;
+  --color-green-light: #e2d9fb;
+  --color-green-lighter: #f3effe;
+  --color-accent: #6d28d9;
+  --color-primary-rgb: 109, 40, 217;
+  --color-primary-hover: #5b21b6;
+  --color-primary-hover-rgb: 91, 33, 182;
+  --color-hero-from: #5b21b6;
+  --color-hero-to: #1e1b4b;
 }
