@@ -8,6 +8,7 @@ import { useTema } from '../../../hooks/useTema';
 import type { PilihanTema, TemaAktif } from '../../../lib/tema';
 import MenuAplikasi from '../components/MenuAplikasi';
 import { HiasanPerangkat, SaklarMusimAdmin } from '../components/SaklarMusim';
+import StatusAplikasi from '../components/StatusAplikasi';
 import { BERANDA, peranDari } from '../../../layout/peran';
 import '../../../styles/mobile-admin.css';
 import '../../../styles/desktop-admin.css';
@@ -103,6 +104,17 @@ const PengaturanPage = () => {
 
           {isAdmin && (
             <>
+              <h2 className="tm-section-title">Status aplikasi</h2>
+              <div className="tm-help" style={{ marginTop: 0 }}>
+                Selama maintenance, ladies & pengawas melihat layar perbaikan di semua perangkat. Admin tetap bisa
+                masuk.
+              </div>
+              <StatusAplikasi varian="tm" />
+            </>
+          )}
+
+          {isAdmin && (
+            <>
               <h2 className="tm-section-title">Musim akhir tahun</h2>
               <div className="tm-help" style={{ marginTop: 0 }}>
                 Berlaku untuk <strong>semua pengguna</strong> di HP. Selama belum diubah, keduanya mengikuti jadwal.
@@ -142,6 +154,20 @@ const PengaturanPage = () => {
         </div>
         <div className="dk-card-body">{pilihanTema}</div>
       </section>
+
+      {isAdmin && (
+        <section className="dk-card pg-menu-card" aria-label="Status aplikasi">
+          <div className="dk-card-head">
+            <h2 className="dk-card-title">Status aplikasi</h2>
+            <div className="dk-card-sub">
+              Selama maintenance, ladies & pengawas melihat layar perbaikan di semua perangkat. Admin tetap bisa masuk.
+            </div>
+          </div>
+          <div className="dk-card-body">
+            <StatusAplikasi varian="dk" />
+          </div>
+        </section>
+      )}
 
       {isAdmin && (
         <section className="dk-card pg-menu-card" aria-label="Menu aplikasi">

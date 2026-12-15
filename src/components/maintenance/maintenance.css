@@ -1,0 +1,109 @@
+/* Mode maintenance: layar pengganti (pm-) & pil pengingat admin (pm-pil). */
+
+.pm {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top) + var(--space-6)) var(--space-6)
+    calc(env(safe-area-inset-bottom) + var(--space-6));
+  background: var(--color-bg);
+  color: var(--color-dark);
+}
+
+.pm-isi {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 420px;
+  text-align: center;
+}
+
+.pm-lencana {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-ink-on-warning);
+  background: var(--color-warning-solid);
+}
+
+.pm-judul {
+  margin: 0;
+  /* Ruang untuk huruf berekor (g, y) — teks bergradien terpotong tanpa ini. */
+  padding-bottom: 0.08em;
+  font-size: clamp(1.6rem, 7vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pm-teks {
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: 1.55;
+  color: var(--color-gray-700);
+}
+
+.pm-keluar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  margin-top: var(--space-2);
+  padding: 0 var(--space-6);
+  border: 1px solid var(--border-translucent);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-dark);
+  background: transparent;
+}
+
+.pm-keluar:hover {
+  background: var(--overlay-hover);
+}
+
+.pm-keluar:active {
+  background: var(--overlay-press);
+}
+
+/* ---------- Pil pengingat untuk admin ---------- */
+.pm-pil {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 1500;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-ink-on-warning);
+  background: var(--color-warning-solid);
+  box-shadow: var(--shadow-float);
+}
+
+/* Mobile: di atas navbar bawah. */
+@media (max-width: 768px) {
+  .pm-pil {
+    bottom: calc(env(safe-area-inset-bottom) + 88px);
+  }
+}

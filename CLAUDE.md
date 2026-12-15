@@ -109,7 +109,11 @@ Kalau menambah perhitungan uang baru, ikuti pola yang sama: fungsi murni di
   halaman lupa dicantumkan di salah satu tata letak. Admin bisa mematikan
   menu di Pengaturan (tabel `pengaturan_menu`, `layout/saringMenu.ts`) —
   itu hanya tampilan, bukan otorisasi. Kalau tabel gagal dimuat, semua menu
-  tampil.
+  tampil. Tabel yang sama juga menyimpan saklar non-menu: `musim.tema` /
+  `musim.recap` (`lib/musim.ts`) dan `aplikasi.maintenance`
+  (`lib/maintenance.ts`, ladies & pengawas diganti layar perbaikan di
+  `ProtectedRoute`). Semuanya gagal-aman: tabel gagal dimuat = tidak ada hiasan
+  dan tidak ada maintenance.
 - **Status memuat: skeleton untuk daftar & kartu, ikon berputar hanya di dalam
   tombol aksi.** Pakai `ListLoadingState` (daftar/tabel), `DetailFormSkeleton`
   (halaman Detail entitas), atau susun sendiri dari `Skeleton` kalau tata

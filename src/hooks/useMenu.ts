@@ -16,8 +16,11 @@ export const KUNCI_PENGATURAN_MENU = ['pengaturan-menu'];
 
 export type SaklarMenu = { kunci: string; aktif: boolean };
 
-export function usePengaturanMenu() {
+/** `cekUlangMs`: cek ulang berkala (dipakai penjaga maintenance). Observer
+    lain dengan kunci yang sama ikut mendapat data barunya. */
+export function usePengaturanMenu(opsi: { cekUlangMs?: number } = {}) {
   return useQuery({
+    refetchInterval: opsi.cekUlangMs,
     queryKey: KUNCI_PENGATURAN_MENU,
     queryFn: async () => {
       const { data, error } = await supabase.from('pengaturan_menu').select('kunci, aktif');
