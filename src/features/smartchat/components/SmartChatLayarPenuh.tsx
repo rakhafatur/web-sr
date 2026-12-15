@@ -6,6 +6,18 @@ import { ChatReportBody, type ChatReport } from './ChatReport';
 import Aurora from '../../../components/momen/Aurora';
 import './SmartChatLayarPenuh.css';
 
+/**
+ * Gambar robot. Kelas ukuran (sc-hero-img / sc-avatar) dipasang di
+ * pembungkusnya. Cincin biru-ungu tertanam di gambarnya; selama tema musim
+ * aktif, CSS memperbesar gambar sedikit di dalam lingkaran berpotongan
+ * (cincin lama terdorong keluar) dan menggambar cincin baru bergradien musim.
+ */
+const GambarRobot = ({ className }: { className: string }) => (
+  <span className={`sc-robot ${className}`} aria-hidden>
+    <img src={robotImg} alt="" width={200} height={200} />
+  </span>
+);
+
 export type ChatMessage = {
   sender: 'ai' | 'user';
   message: string;
@@ -106,7 +118,7 @@ const SmartChatLayarPenuh: React.FC<Props> = ({ messages, loading, questions, on
         <div className="sc-inner">
           <div className="sc-hero">
             <span className="sc-hero-robot">
-              <img src={robotImg} alt="" className="sc-hero-img" width={200} height={200} />
+              <GambarRobot className="sc-hero-img" />
             </span>
             <p className="sc-hero-caption">Pilih pertanyaan di bawah untuk mulai</p>
           </div>
@@ -116,7 +128,7 @@ const SmartChatLayarPenuh: React.FC<Props> = ({ messages, loading, questions, on
               const isAI = msg.sender === 'ai';
               return (
                 <div key={idx} className={`sc-row ${isAI ? 'is-ai' : 'is-user'}`}>
-                  {isAI && <img src={robotImg} alt="" className="sc-avatar" width={36} height={36} />}
+                  {isAI && <GambarRobot className="sc-avatar" />}
                   <div className={`sc-bubble ${isAI ? 'is-ai' : 'is-user'} ${msg.report ? 'is-report' : ''}`}>
                     {msg.report ? (
                       <ChatReportBody report={msg.report} />
@@ -131,7 +143,7 @@ const SmartChatLayarPenuh: React.FC<Props> = ({ messages, loading, questions, on
 
             {loading && (
               <div className="sc-row is-ai">
-                <img src={robotImg} alt="" className="sc-avatar" width={36} height={36} />
+                <GambarRobot className="sc-avatar" />
                 <div className="sc-bubble is-ai" role="status" aria-label="Asisten sedang menyiapkan jawaban">
                   <span className="sc-typing" aria-hidden>
                     <span />

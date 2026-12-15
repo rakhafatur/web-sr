@@ -17,6 +17,14 @@
    merah & emas hanya untuk hiasan (--brand-*, hero).
    ========================================================= */
 
+/* Popup bawaan browser (kalender input tanggal/bulan, checkbox, radio)
+   memakai accent-color — tanpa ini browser memakai biru bawaannya. Diwarisi,
+   jadi cukup di <html>. Catatan: roda/kalender tanggal di iOS memakai warna
+   sistem iOS dan tidak bisa diwarnai dari web. */
+:root[data-musim] {
+  accent-color: var(--color-accent);
+}
+
 /* ---------- Natal: merah · emas · hijau ---------- */
 :root[data-musim='natal'] {
   --brand-1: #f87171;
