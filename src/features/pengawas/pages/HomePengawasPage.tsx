@@ -22,6 +22,7 @@ import DesktopPageHeader from '../../../components/desktop/DesktopPageHeader';
 import AngkaNaik from '../../../components/beranda/AngkaNaik';
 import CincinProgres from '../../../components/beranda/CincinProgres';
 import BerandaSkeleton from '../../../components/beranda/BerandaSkeleton';
+import KartuRecap from '../../recap/components/KartuRecap';
 import {
   BarisHero,
   BerandaAtas,
@@ -263,6 +264,8 @@ const HomePengawasPage = () => {
           <AngkaNaik className="is-uang" nilai={totalPemasukan} format={rupiah} />
         )}
       </KartuHero>
+
+      <KartuRecap peran="pengawas" nama={nama} />
 
       <KisiPetak>
         <Petak

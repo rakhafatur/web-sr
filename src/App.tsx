@@ -59,6 +59,8 @@ import RouteLoader from './components/Common/RouteLoader';
 import OfflineBanner from './components/OfflineBanner';
 import ConfirmDialogHost from './components/ConfirmDialog';
 import SessionGuard from './components/SessionGuard';
+import PemasangMusim from './components/musim/PemasangMusim';
+import KembangApi from './components/musim/KembangApi';
 
 function App() {
   const isMobile = useMediaQuery({ maxWidth: 768 });
@@ -72,6 +74,7 @@ function App() {
   // perpindahan/skala di seluruh app untuk user yang memintanya di sistem.
   return (
     <MotionConfig reducedMotion="user">
+      <PemasangMusim />
       <AnimatePresence>{showSplash && <SplashScreen key="splash" onSelesai={tutupSplash} />}</AnimatePresence>
 
       <OfflineBanner />
@@ -166,6 +169,7 @@ function App() {
       />
       <ConfirmDialogHost />
       <TiraiMasuk />
+      <KembangApi />
     </MotionConfig>
   );
 }

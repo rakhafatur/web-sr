@@ -1,0 +1,104 @@
+/* Hiasan musim akhir tahun (Salju, KembangApi, ucapan di hero). Warna
+   dari styles/musim.css — hanya terpasang selama data-musim aktif. */
+
+/* ---------- Salju ---------- */
+.salju {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Kolom setinggi induk yang turun dari atas ke bawah; butir di puncaknya.
+   transform persen = terhadap tinggi kolom = tinggi induk. */
+.salju-kolom {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 8px;
+  animation-name: salju-turun;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.salju-butir {
+  display: block;
+  border-radius: 50%;
+  background: var(--musim-salju);
+  animation-name: salju-goyang;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* Hero punya `isolation: isolate`: -1 = di atas latar & cahaya hero, tapi di
+   belakang teksnya. */
+.salju--hero {
+  z-index: -1;
+}
+
+.salju--hero .salju-butir {
+  background: var(--musim-salju-hero);
+  opacity: 0.8;
+}
+
+@keyframes salju-turun {
+  from {
+    transform: translateY(-6%);
+  }
+  to {
+    transform: translateY(102%);
+  }
+}
+
+@keyframes salju-goyang {
+  from {
+    transform: translateX(-6px);
+  }
+  to {
+    transform: translateX(6px);
+  }
+}
+
+/* ---------- Kembang api ---------- */
+.kembangapi {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+}
+
+.kembangapi-pusat {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.kembangapi-percik {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 2px currentColor;
+}
+
+/* ---------- Ucapan di hero Beranda ---------- */
+.bm-hero-musim {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  /* Di atas hero yang selalu pekat (lihat .bm-hero) — putih di kedua tema. */
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}

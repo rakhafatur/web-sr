@@ -29,6 +29,7 @@ import {
 } from '../../../components/beranda/BerandaMobile';
 import { TARGET_HARI_KERJA } from '../../absensi/utils/targetAbsensi';
 import { sapaanWaktu } from '../../../utils/sapaanWaktu';
+import KartuRecap from '../../recap/components/KartuRecap';
 
 const TERSEMBUNYI = '••••••••';
 
@@ -180,6 +181,8 @@ const HomeLadiesPage = () => {
           <AngkaNaik className="is-uang" nilai={voucherNominal} format={formatRpNumber} />
         )}
       </KartuHero>
+
+      <KartuRecap peran="ladies" nama={nama} ladiesId={ladiesId} />
 
       <KisiPetak>
         <Petak

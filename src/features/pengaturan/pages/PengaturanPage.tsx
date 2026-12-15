@@ -7,6 +7,7 @@ import DesktopPageHeader from '../../../components/desktop/DesktopPageHeader';
 import { useTema } from '../../../hooks/useTema';
 import type { PilihanTema, TemaAktif } from '../../../lib/tema';
 import MenuAplikasi from '../components/MenuAplikasi';
+import { HiasanPerangkat, SaklarMusimAdmin } from '../components/SaklarMusim';
 import { BERANDA, peranDari } from '../../../layout/peran';
 import '../../../styles/mobile-admin.css';
 import '../../../styles/desktop-admin.css';
@@ -98,6 +99,17 @@ const PengaturanPage = () => {
             Pilihan ini tersimpan di HP ini saja. "Ikuti sistem" otomatis berganti saat mode gelap HP dinyalakan
             atau dimatikan.
           </div>
+          <HiasanPerangkat />
+
+          {isAdmin && (
+            <>
+              <h2 className="tm-section-title">Musim akhir tahun</h2>
+              <div className="tm-help" style={{ marginTop: 0 }}>
+                Berlaku untuk <strong>semua pengguna</strong> di HP. Selama belum diubah, keduanya mengikuti jadwal.
+              </div>
+              <SaklarMusimAdmin />
+            </>
+          )}
 
           {isAdmin && (
             <>

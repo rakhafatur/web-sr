@@ -6,6 +6,9 @@ import PullToRefresh from '../PullToRefresh';
 import { anakMuncul, wadahMuncul } from '../momen/gerak';
 import { useLayarTerbuka } from '../../hooks/useMomenMasuk';
 import { storeMasuk } from '../../lib/momenMasuk';
+import { tahunBaruBerikut } from '../../lib/musim';
+import { useMusim } from '../../hooks/useMusim';
+import Salju from '../musim/Salju';
 import './beranda.css';
 
 /**
@@ -128,10 +131,23 @@ type HeroProps = {
   ariaLabel: string;
 };
 
+/** Ucapan kecil di hero selama hiasan musim aktif (lihat lib/musim.ts). */
+const UcapanMusim = () => {
+  const { tema, hariIni } = useMusim();
+  if (!tema) return null;
+  return (
+    <div className="bm-hero-musim">
+      {tema === 'natal' ? 'Selamat Natal 🎄' : `Selamat Tahun Baru ${tahunBaruBerikut(hariIni)} ✨`}
+    </div>
+  );
+};
+
 export const KartuHero = ({ label, sembunyi, children, sub, kaki, ariaLabel }: HeroProps) => (
   <Blok as="section" className="bm-hero" label={ariaLabel}>
     <span className="bm-hero-cahaya" aria-hidden />
     <span className="bm-hero-kilau" aria-hidden />
+    <Salju varian="hero" />
+    <UcapanMusim />
 
     <div className="bm-hero-atas">
       <span className="bm-hero-label">{label}</span>

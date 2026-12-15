@@ -1,0 +1,227 @@
+/* Recap tahunan (mobile). Kelas rc-. Warna dari token — aksen mengikuti
+   palet musim (styles/musim.css) bila sedang terpasang. */
+
+/* ---------- Ajakan di Home ---------- */
+.rc-ajak {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-4);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  text-align: left;
+  /* Bidang pekat berteks putih — sama dengan .bm-hero. */
+  color: #fff;
+  background: var(--grad-hero-brand);
+  box-shadow: var(--glow-brand);
+}
+
+.rc-ajak-ikon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.rc-ajak-teks {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.rc-ajak-judul {
+  font-weight: 700;
+  font-size: var(--font-size-base);
+}
+
+.rc-ajak-sub {
+  font-size: var(--font-size-sm);
+  opacity: 0.86;
+}
+
+.rc-ajak-panah {
+  flex: none;
+  font-size: 18px;
+}
+
+/* ---------- Layar story ---------- */
+.rc {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-dark);
+}
+
+.rc-atas {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: calc(env(safe-area-inset-top) + var(--space-3)) var(--space-3) 0 var(--space-4);
+}
+
+.rc-progres {
+  display: flex;
+  flex: 1;
+  gap: var(--space-1);
+}
+
+.rc-progres-ruas {
+  flex: 1;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--border-translucent);
+  transition: background 0.3s ease;
+}
+
+.rc-progres-ruas.is-isi {
+  background: var(--brand-2);
+}
+
+.rc-tutup {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 22px;
+  color: var(--color-dark);
+  background: transparent;
+}
+
+.rc-tutup:active {
+  background: var(--overlay-press);
+}
+
+.rc-ketuk {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: var(--space-6) var(--space-6) calc(env(safe-area-inset-bottom) + var(--space-8));
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rc > .rc-isi {
+  position: relative;
+  z-index: 1;
+  margin: auto 0;
+  padding: var(--space-6);
+}
+
+.rc-isi {
+  width: 100%;
+}
+
+.rc-kecil {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-gray-700);
+}
+
+.rc-besar {
+  margin-top: var(--space-3);
+  /* Ruang untuk huruf berekor (g, y) — teks bergradien terpotong tanpa ini. */
+  padding-bottom: 0.1em;
+  font-size: clamp(2.4rem, 11vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rc-satuan {
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.rc-sub {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-gray-700);
+}
+
+.rc-sub strong {
+  color: var(--color-dark);
+}
+
+/* Top 3 ladies: daftar biasa, bukan teks bergradien. */
+.rc-top {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-lg);
+  letter-spacing: 0;
+  -webkit-text-fill-color: var(--color-dark);
+  color: var(--color-dark);
+}
+
+.rc-top li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-translucent);
+}
+
+.rc-top-no {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-weight: 800;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+  background: var(--grad-hero-brand);
+}
+
+.rc-top-nama {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rc-top-pcs {
+  flex: none;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  -webkit-text-fill-color: var(--color-gray-700);
+  color: var(--color-gray-700);
+}
+
+.rc-petunjuk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + var(--space-4));
+  text-align: center;
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-600);
+}

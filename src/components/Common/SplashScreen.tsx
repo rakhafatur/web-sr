@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import Aurora from '../momen/Aurora';
 import TandaSR from '../momen/TandaSR';
+import Salju from '../musim/Salju';
 import { storeMasuk } from '../../lib/momenMasuk';
 import '../momen/momen.css';
 
@@ -55,6 +56,7 @@ const SplashScreen = ({ onSelesai }: { onSelesai: () => void }) => {
       aria-label="Memuat SR Agency"
     >
       <Aurora varian="penuh" />
+      <Salju />
 
       <div className="splash-isi">
         <motion.div variants={tanda}>

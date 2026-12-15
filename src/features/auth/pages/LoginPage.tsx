@@ -17,6 +17,7 @@ import {
 } from '../utils/batasLogin';
 import Button from '../../../components/Button';
 import Aurora from '../../../components/momen/Aurora';
+import Salju from '../../../components/musim/Salju';
 import TandaSR from '../../../components/momen/TandaSR';
 import { AUTH_SUBMIT_STYLE } from '../authStyles';
 import { BERANDA, peranDari } from '../../../layout/peran';
@@ -132,6 +133,7 @@ function LoginPage() {
     return (
       <div className="auth-m">
         <Aurora varian="penuh" />
+        <Salju />
 
         <motion.div
           className="auth-m-card"

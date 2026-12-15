@@ -35,6 +35,7 @@ import {
   type ItemMenu,
 } from '../../../components/beranda/BerandaMobile';
 import { useBerandaAdmin } from '../hooks/useBerandaAdmin';
+import KartuRecap from '../../recap/components/KartuRecap';
 
 const rupiah = (n: number) => `Rp${Math.round(n).toLocaleString('id-ID')}`;
 const TERSEMBUNYI = '••••••••';
@@ -115,6 +116,8 @@ function HomePageMobile() {
         <AngkaNaik nilai={ringkasan.pcsBulan} />
         <span className="bm-hero-satuan">pcs</span>
       </KartuHero>
+
+      <KartuRecap peran="admin" nama={user?.nama || 'Admin'} />
 
       {jumlahMenunggu > 0 && aktif('userApproval') && (
         <Strip

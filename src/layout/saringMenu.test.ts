@@ -113,3 +113,10 @@ describe('halamanNonaktifDi', () => {
     expect(halamanNonaktifDi(HALAMAN, 'admin', nonaktif, '/login')).toBeNull();
   });
 });
+
+describe('kunci musim di tabel yang sama', () => {
+  it('musim.tema / musim.recap tidak menyembunyikan menu apa pun', () => {
+    const nonaktif = new Set(['musim.tema', 'musim.recap']);
+    expect(saringSidebar(HALAMAN, SIDEBAR, 'admin', nonaktif)).toEqual(saringSidebar(HALAMAN, SIDEBAR, 'admin', new Set()));
+  });
+});
