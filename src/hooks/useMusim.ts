@@ -2,6 +2,7 @@ import { useState, useSyncExternalStore } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { usePengaturanMenu } from './useMenu';
 import {
+  cacheTersimpan,
   faseMusim,
   KUNCI_MUSIM,
   saklarEfektif,
@@ -33,8 +34,11 @@ export function useMusim(): {
   // Cukup dibaca sekali per komponen; app jarang terbuka melewati tengah malam.
   const [hariIni] = useState(() => new Date());
 
-  const adminTema = saklarEfektif(KUNCI_MUSIM.tema, data, hariIni);
-  const adminRecap = saklarEfektif(KUNCI_MUSIM.recap, data, hariIni);
+  // Selama Supabase belum menjawab, pakai status terakhir yang tersimpan di
+  // perangkat — sama dengan yang dipasang mulaiMusim() sebelum splash.
+  const cadangan = data ? null : cacheTersimpan();
+  const adminTema = saklarEfektif(KUNCI_MUSIM.tema, data, hariIni, cadangan?.tema);
+  const adminRecap = saklarEfektif(KUNCI_MUSIM.recap, data, hariIni, cadangan?.recap);
   const tampil = isMobile && hiasan === 'ikut';
 
   return {

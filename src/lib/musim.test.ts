@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import {
+  bacaCacheMusim,
+  cacheDariSaklar,
   dalamJadwal,
   faseMusim,
+  musimAwal,
   normalkanHiasan,
   saklarEfektif,
   tahunBaruBerikut,
@@ -81,5 +84,46 @@ describe('normalkanHiasan', () => {
     expect(normalkanHiasan('ikut')).toBe('ikut');
     expect(normalkanHiasan('lain')).toBe('ikut');
     expect(normalkanHiasan(null)).toBe('ikut');
+  });
+});
+
+describe('cadangan dari cache perangkat (splash sebelum Supabase menjawab)', () => {
+  const desember = tgl(2026, 12, 15);
+  const februari = tgl(2027, 2, 1);
+
+  it('tabel belum dimuat + ada cache → pakai cache', () => {
+    expect(saklarEfektif('musim.tema', undefined, desember, 'nyala')).toBe(true);
+    expect(saklarEfektif('musim.tema', undefined, desember, 'mati')).toBe(false);
+  });
+
+  it('cache "jadwal" tetap dihitung dengan tanggal hari ini', () => {
+    expect(saklarEfektif('musim.tema', undefined, desember, 'jadwal')).toBe(true);
+    expect(saklarEfektif('musim.tema', undefined, februari, 'jadwal')).toBe(false);
+  });
+
+  it('data Supabase selalu mengalahkan cache', () => {
+    expect(saklarEfektif('musim.tema', [{ kunci: 'musim.tema', aktif: false }], desember, 'nyala')).toBe(false);
+  });
+
+  it('cache disimpan sebagai status saklar, bukan hasil akhir', () => {
+    expect(cacheDariSaklar([{ kunci: 'musim.recap', aktif: false }])).toEqual({ tema: 'jadwal', recap: 'mati' });
+    expect(cacheDariSaklar([{ kunci: 'musim.tema', aktif: true }])).toEqual({ tema: 'nyala', recap: 'jadwal' });
+  });
+
+  it('cache rusak / asing dianggap tidak ada', () => {
+    expect(bacaCacheMusim(null)).toBeNull();
+    expect(bacaCacheMusim('bukan json')).toBeNull();
+    expect(bacaCacheMusim('{"tema":"ya","recap":"mati"}')).toBeNull();
+    expect(bacaCacheMusim('{"tema":"nyala","recap":"jadwal"}')).toEqual({ tema: 'nyala', recap: 'jadwal' });
+  });
+
+  it('musimAwal: hanya mobile, hormati "matikan di HP ini", fase ikut tanggal', () => {
+    const cache = { tema: 'jadwal', recap: 'jadwal' } as const;
+    expect(musimAwal({ cache, hiasan: 'ikut', tgl: desember, mobile: true })).toBe('natal');
+    expect(musimAwal({ cache, hiasan: 'ikut', tgl: tgl(2026, 12, 28), mobile: true })).toBe('tahunbaru');
+    expect(musimAwal({ cache, hiasan: 'ikut', tgl: desember, mobile: false })).toBeNull();
+    expect(musimAwal({ cache, hiasan: 'mati', tgl: desember, mobile: true })).toBeNull();
+    expect(musimAwal({ cache: null, hiasan: 'ikut', tgl: desember, mobile: true })).toBeNull();
+    expect(musimAwal({ cache, hiasan: 'ikut', tgl: februari, mobile: true })).toBeNull();
   });
 });

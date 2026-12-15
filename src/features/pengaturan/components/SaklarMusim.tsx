@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
-import { FiGift, FiStar } from 'react-icons/fi';
+import { FiGift, FiSmartphone, FiStar } from 'react-icons/fi';
 
 import { supabase } from '../../../lib/supabaseClient';
 import { KUNCI_PENGATURAN_MENU, usePengaturanMenu, type SaklarMenu } from '../../../hooks/useMenu';
@@ -54,42 +54,28 @@ const Baris = ({
 );
 
 /**
- * Pilihan perangkat: hiasan musim (tema + kartu recap) ikut admin atau
- * dimatikan di HP ini. Hanya tampil selama admin menyalakan salah satunya.
+ * Bagian "Tema musiman" di Pengaturan (mobile). Tiap musim satu grup — kini
+ * hanya "Natal & Tahun Baru"; musim lain nanti cukup menambah grup baru
+ * dengan pola yang sama. Isi grup:
+ *  - [admin] Tema & Recap: berlaku untuk semua pengguna, disimpan di
+ *    pengaturan_menu dengan kunci musim.*; tanpa baris = ikut jadwal.
+ *  - [semua] Hiasan di HP ini: ikut admin atau dimatikan di perangkat ini;
+ *    hanya tampil selama admin menyalakan salah satunya.
+ * Bagian ini tidak tampil sama sekali untuk non-admin di luar musim.
  */
-export const HiasanPerangkat = () => {
-  const { adminTema, adminRecap, hiasan, setHiasan } = useMusim();
-  if (!adminTema && !adminRecap) return null;
-
-  const aktif = hiasan === 'ikut';
-  return (
-    <ul className="pg-menu-list">
-      <Baris
-        id="pg-hiasan-perangkat"
-        ikon={<FiStar />}
-        label="Hiasan Natal & Tahun Baru"
-        sub={aktif ? 'Mengikuti pengaturan admin' : 'Dimatikan di HP ini'}
-        aktif={aktif}
-        onUbah={() => setHiasan(aktif ? 'mati' : 'ikut')}
-      />
-    </ul>
-  );
-};
-
-/**
- * Saklar admin (semua pengguna): tema musiman & recap tahunan. Disimpan di
- * tabel pengaturan_menu dengan kunci musim.*. Tanpa baris = ikut jadwal.
- */
-export const SaklarMusimAdmin = () => {
+export const TemaMusiman = ({ isAdmin }: { isAdmin: boolean }) => {
   const queryClient = useQueryClient();
   const { data: saklar } = usePengaturanMenu();
-  const { adminTema, adminRecap } = useMusim();
+  const { adminTema, adminRecap, hiasan, setHiasan } = useMusim();
   const [menyimpan, setMenyimpan] = useState<KunciMusim | null>(null);
+
+  const musimAktif = adminTema || adminRecap;
+  if (!isAdmin && !musimAktif) return null;
 
   const sub = (kunci: KunciMusim, aktif: boolean) => {
     const baris = saklar?.find((s) => s.kunci === kunci);
-    if (!baris) return `Mengikuti jadwal (${JADWAL[kunci]}): ${aktif ? 'aktif' : 'tidak aktif'}`;
-    return aktif ? 'Dinyalakan untuk semua pengguna' : 'Dimatikan untuk semua pengguna';
+    if (!baris) return `Semua pengguna · ikut jadwal ${JADWAL[kunci]} (${aktif ? 'aktif' : 'tidak aktif'})`;
+    return aktif ? 'Semua pengguna · dinyalakan' : 'Semua pengguna · dimatikan';
   };
 
   const ubah = async (kunci: KunciMusim, nama: string, aktif: boolean) => {
@@ -111,26 +97,55 @@ export const SaklarMusimAdmin = () => {
     queryClient.invalidateQueries({ queryKey: KUNCI_PENGATURAN_MENU });
   };
 
+  const hiasanAktif = hiasan === 'ikut';
+  const sibuk = menyimpan !== null || !saklar;
+
   return (
-    <ul className="pg-menu-list">
-      <Baris
-        id="pg-musim-tema"
-        ikon={<FiStar />}
-        label="Tema Natal & Tahun Baru"
-        sub={sub(KUNCI_MUSIM.tema, adminTema)}
-        aktif={adminTema}
-        sibuk={menyimpan !== null || !saklar}
-        onUbah={() => ubah(KUNCI_MUSIM.tema, 'Tema musiman', !adminTema)}
-      />
-      <Baris
-        id="pg-musim-recap"
-        ikon={<FiGift />}
-        label="Recap tahunan"
-        sub={sub(KUNCI_MUSIM.recap, adminRecap)}
-        aktif={adminRecap}
-        sibuk={menyimpan !== null || !saklar}
-        onUbah={() => ubah(KUNCI_MUSIM.recap, 'Recap tahunan', !adminRecap)}
-      />
-    </ul>
+    <>
+      <h2 className="tm-section-title">Tema musiman</h2>
+      <div className="tm-help" style={{ marginTop: 0 }}>
+        {isAdmin
+          ? 'Saklar bertanda "Semua pengguna" berlaku untuk semua HP. "HP ini" hanya untuk perangkat ini.'
+          : 'Hiasan musiman dari admin. Kamu bisa mematikannya di HP ini saja.'}
+      </div>
+
+      <div className="pg-menu-bagian">
+        <div className="pg-menu-subjudul">Natal & Tahun Baru</div>
+        <ul className="pg-menu-list">
+          {isAdmin && (
+            <>
+              <Baris
+                id="pg-musim-tema"
+                ikon={<FiStar />}
+                label="Tema Natal & Tahun Baru"
+                sub={sub(KUNCI_MUSIM.tema, adminTema)}
+                aktif={adminTema}
+                sibuk={sibuk}
+                onUbah={() => ubah(KUNCI_MUSIM.tema, 'Tema musiman', !adminTema)}
+              />
+              <Baris
+                id="pg-musim-recap"
+                ikon={<FiGift />}
+                label="Recap tahunan"
+                sub={sub(KUNCI_MUSIM.recap, adminRecap)}
+                aktif={adminRecap}
+                sibuk={sibuk}
+                onUbah={() => ubah(KUNCI_MUSIM.recap, 'Recap tahunan', !adminRecap)}
+              />
+            </>
+          )}
+          {musimAktif && (
+            <Baris
+              id="pg-hiasan-perangkat"
+              ikon={<FiSmartphone />}
+              label="Hiasan Natal & Tahun Baru"
+              sub={hiasanAktif ? 'HP ini · mengikuti admin' : 'HP ini · dimatikan'}
+              aktif={hiasanAktif}
+              onUbah={() => setHiasan(hiasanAktif ? 'mati' : 'ikut')}
+            />
+          )}
+        </ul>
+      </div>
+    </>
   );
 };

@@ -17,6 +17,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './lib/queryClient';
 import { pasangPenangkapGlobal } from './lib/reportError';
 import { mulaiTema } from './lib/tema';
+import { mulaiMusim } from './lib/musim';
 
 // Error di luar jangkauan React (event handler async, promise tanpa catch)
 // tidak tertangkap ErrorBoundary — ini yang menjaringnya.
@@ -25,6 +26,10 @@ pasangPenangkapGlobal();
 // Tema gelap/terang (index.html sudah memasangnya lebih awal; ini menyamakan
 // state & mengikuti perubahan tema sistem).
 mulaiTema();
+
+// Tema musim (Natal/Tahun Baru) dari status saklar terakhir yang tersimpan,
+// supaya splash pertama sudah bertema — lihat src/lib/musim.ts.
+mulaiMusim();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
